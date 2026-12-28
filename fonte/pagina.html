@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Corre, Tropa!</title>
+<script>
+/* ===== PERSONAGENS: edite aqui (nome, cor, título e bordões) =====
+   inicio = começo da fase, marco = checkpoint, raspao = quase bateu, turbo = guaraná, morte = caiu
+   acessorio: bone, boina, faixa, faixaPreta, oculos ou diagonal. Opcionais: pele:'#c98a5e', cabelo:'#2b1b17' */
+window.PERSONAGENS = [
+  { id:'moreira', acessorio:'bone', nome:'Moreira', cor:'#8b5cf6', titulo:'O Debatedor',
+    inicio:['Bora!'], marco:['Dito isso...','Rapaz...','Bom demais'], raspao:['Tá doido!','Vish'], turbo:['Based!'], morte:['Aí é foda','Na moral...'] },
+  { id:'souza', acessorio:'boina', nome:'Souza', cor:'#facc15', titulo:'O Dono da Enquete',
+    inicio:['Papo reto!'], marco:['Não ironicamente...','Exato!','Daora!'], raspao:['Caraca!','Xiiiii'], turbo:['Brutal!'], morte:['Anem','Impossível!'] },
+  { id:'richard', acessorio:'faixaPreta', nome:'Richard', cor:'#fb7a1e', titulo:'O Rei do Áudio',
+    inicio:['Bora, nerds!'], marco:['Verdade é essa','Sou um dos grandes artistas'], raspao:['Rensga!','Pirei'], turbo:['Rensga, que fita!'], morte:['Parei, parei','Desgraça!'] },
+  { id:'nathan', acessorio:'faixa', nome:'Nathan', cor:'#16a34a', titulo:'O Paulista da Academia',
+    inicio:['Marcha!'], marco:['Massa','Deixa os garoto brincar'], raspao:['Suave','Doidera'], turbo:['Bora treinar!'], morte:['Já era','Paia'] },
+  { id:'abel', acessorio:'oculos', nome:'Abel', cor:'#2f80ff', titulo:'O Rei do Rolê',
+    inicio:['Bom dia, picas!'], marco:['Vdd é essa','Resenha'], raspao:['Oloco!','Slk'], turbo:['Goated!'], morte:['Paia.','Votei consciente'] },
+  { id:'endrew', acessorio:'diagonal', nome:'Endrew', cor:'#f1f5f9', titulo:'O Vascaíno',
+    inicio:['Dar nn mn'], marco:['Grande dia','Mente muito'], raspao:['Caramba!','Eita!'], turbo:['Eu quero mais!'], morte:['Caramba...','Não tem jeito'] },
+];
+/* ===== HISTÓRIA: cada fala é [quem fala, texto] =====
+   Com dois nomes ('abel/richard'), fala o primeiro que não for o personagem escolhido.
+   'heroi' = o personagem escolhido · '' = narrador · {H} vira o nome do personagem escolhido */
+window.HISTORIA = {
+  titulo: 'O Churras Que Nunca Sai',
+  antes: [
+    [['', 'Sábado, 8 da manhã. Grupo da tropa.'],
+     ['abel/richard', 'Bom dia, picas! Faz meses que esse churras vai sair e nunca sai.'],
+     ['souza/moreira', 'Enquete: o churras sai HOJE? Opções: "sim" e "com certeza".'],
+     ['endrew', 'Caramba! Hoje sai. Lá em casa, 6 da tarde. Só falta tudo.'],
+     ['nathan', 'Eu vim de São Paulo só pra isso. Marcha!'],
+     ['richard/abel', 'Rensga! O caramelo pegou a linguiça e vazou!'],
+     ['heroi', 'Deixa comigo.']],
+    [['', 'O caramelo devolveu a linguiça. Meio babada, mas devolveu. Agora ele é da tropa.'],
+     ['moreira/souza', 'Dito isso, churras em Goiás sem pamonha não existe.'],
+     ['nathan/abel', 'Pamonha é tipo um curau embrulhado?'],
+     ['richard/endrew', 'Parei, parei. Alguém tira o celular dele.'],
+     ['souza/endrew', 'Papo reto: a feira fecha em dez minutos.'],
+     ['heroi', 'Dez minutos é muito.']],
+    [['', 'Pamonha garantida. São 4 da tarde.'],
+     ['endrew/souza', 'Pessoal... alguém comprou o carvão?'],
+     ['', 'Ninguém comprou o carvão.'],
+     ['richard/abel', 'Eu avisei! Mandei um áudio de 7 minutos!'],
+     ['abel/nathan', 'Ninguém ouviu.'],
+     ['moreira/souza', 'Só tem num posto lá na BR. Cuidado com as vacas.'],
+     ['heroi', 'Que vacas?']],
+    [['', 'Já é noite. A tropa espera com a churrasqueira apagada.'],
+     ['endrew/abel', 'Caramba... traz esse carvão logo, {H}!'],
+     ['souza/richard', 'Nova enquete: o que é aquilo enorme no telhado da pamonharia?'],
+     ['nathan/moreira', 'É o letreiro. Uma pamonha gigante de três toneladas.'],
+     ['richard/souza', 'E era pra ela estar balançando assim?'],
+     ['heroi', 'Vish.']],
+  ],
+  final: [
+    ['', '20h47. Pela primeira vez na história, o fogo acendeu.'],
+    ['abel/richard', 'Vdd é essa: eu nunca acreditei.'],
+    ['nathan/souza', 'Massa. E a pamonha gigante?'],
+    ['richard/moreira', 'Tá na brasa. Dá pra uns três anos.'],
+    ['souza/abel', 'Enquete: repetir sábado que vem?'],
+    ['endrew', 'Dar nn mn.'],
+    ['', 'O churras saiu. FIM.']],
+};
+</script>
+<style>
+/*FONTE*/
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#17121f;font-family:"Jersey 10",monospace;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:4px}
+[hidden]{display:none!important}
+.tela{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.tela button{pointer-events:auto}
+.cx{background:#232a63;box-shadow:0 -4px 0 #fff,0 4px 0 #fff,-4px 0 0 #fff,4px 0 0 #fff,0 0 0 4px #17121f,0 8px 0 #17121f,8px 0 0 #17121f,-8px 0 0 #17121f,0 -8px 0 #17121f}
+.contorno{text-shadow:3px 0 #17121f,-3px 0 #17121f,0 3px #17121f,0 -3px #17121f,2px 2px #17121f,-2px 2px #17121f,2px -2px #17121f,-2px -2px #17121f,0 6px #17121f}
+h1{margin:0;font-size:clamp(38px,9vmin,84px);line-height:.95;font-weight:400;color:#ffd23f;text-align:center}
+h1+p{margin:8px 0 0;font-size:clamp(17px,3vmin,24px)}
+#menu{justify-content:space-between}
+#rodape{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+#quem{padding:4px 18px 6px;text-align:center;font-size:18px}#quem b{font-size:26px;margin-right:10px}
+.fila{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.carta,.fase{background:#232a63;box-shadow:0 0 0 4px #17121f;font-size:19px;padding:0 0 5px;width:112px;text-align:center}
+.carta i{display:block;height:16px;background:var(--c);margin-bottom:4px}
+.fase{padding:5px 8px 6px;width:170px;font-size:17px;line-height:1.15}.fase small{display:block;font-size:15px;color:#ffd23f}
+.fase:disabled{color:#8d93c4;cursor:default}.fase:disabled small{color:#8d93c4}
+[aria-checked=true]{background:#fff;color:#17121f;box-shadow:0 0 0 4px #17121f,0 0 0 8px #ffd23f}.fase[aria-checked=true] small{color:#a3245c}
+.principal{background:#e11d2e;font-size:28px;font-weight:400;padding:7px 40px 10px;box-shadow:0 0 0 4px #17121f,inset 0 -6px 0 #97101f,inset 0 4px 0 #ff7a6b}
+.principal:active{transform:translateY(3px)}
+.segundo{background:#232a63;font-size:19px;padding:8px 18px;box-shadow:0 0 0 4px #17121f}
+#hud{display:block}#hud .linha{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;font-size:30px;font-weight:400;line-height:1}
+#vidas{color:#ff4d6d;letter-spacing:4px;font-size:28px;min-height:30px}#tempo{font-size:21px;margin-top:6px;text-align:right}
+#pista{flex:1;max-width:420px;height:12px;margin-top:12px;background:#17121f;position:relative;border:3px solid #fff}
+#pista i{position:absolute;left:0;top:0;bottom:0;background:#6fbf4b}#pista b{position:absolute;top:-9px;width:12px;height:24px;margin-left:-6px;background:#ffd23f;border:3px solid #17121f}#pista u{position:absolute;top:-6px;width:4px;height:18px;background:#4aa3e0}
+#turbo{position:fixed;left:50%;top:62px;width:180px;margin-left:-90px;height:14px;border:3px solid #17121f;background:#fff}#turbo i{display:block;height:100%;background:#1f9e4d}
+#aviso{position:fixed;top:23%;left:10px;right:10px;text-align:center;font-size:clamp(26px,6vmin,50px);font-weight:400;pointer-events:none;line-height:1.05;white-space:pre-line}
+#balao{position:fixed;left:0;top:0;background:#fff;color:#17121f;box-shadow:0 0 0 4px #17121f;padding:3px 12px 5px;font-size:21px;white-space:nowrap;pointer-events:none}
+#dialogo{justify-content:flex-end}#fala{width:min(760px,calc(100% - 16px));min-height:138px;padding:14px 20px;font-size:clamp(20px,3.4vmin,27px);line-height:1.25;margin-bottom:14px;pointer-events:auto;cursor:pointer}
+#fala b{display:block;color:#ffd23f}#fala p{margin:2px 0 0;min-height:2.5em}#fala small{display:block;text-align:right;font-size:16px;color:#c7ccf5}
+#pularCena{position:absolute;right:20px;top:18px}
+#pausa,#fim{justify-content:center}.painel{padding:20px 28px;width:min(calc(100vw - 44px),430px);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;font-size:20px}
+.painel h2{margin:0;font-size:34px;line-height:1;color:#ffd23f}#nota{font-size:92px;line-height:.8;font-weight:400}
+#dados{width:100%;margin:0;display:grid;grid-template-columns:1fr auto;gap:3px 12px;text-align:left}#dados dd{margin:0;text-align:right}
+#som{position:fixed;right:14px;top:14px;font-size:16px;padding:5px 10px}#som{display:none}#menu:not([hidden])~#som,#pausa:not([hidden])~#som{display:block}#pausa:not([hidden])~#som{top:auto;bottom:14px}
+#toque{display:none}.toque.jogando #hud:not([hidden])~#toque{display:block}#toque button{position:fixed;width:92px;height:92px;border-radius:50%;background:#232a63cc;box-shadow:0 0 0 4px #fffc;font-size:18px;touch-action:none}
+#bPula{right:22px;bottom:128px;background:#e11d2ecc!important}#bDesl{right:92px;bottom:26px}#bPausa{width:46px!important;height:46px!important;left:14px;top:92px}
+#alav{position:fixed;width:116px;height:116px;margin:-58px;border-radius:50%;border:5px solid #fffa;pointer-events:none}#alav i{position:absolute;left:32px;top:32px;width:42px;height:42px;border-radius:50%;background:#fffc}
+@media(max-width:640px){.carta{width:calc(33% - 12px);font-size:18px}.fase{width:calc(50% - 12px);font-size:15px;padding:4px}.fase small{font-size:14px}#rodape{gap:14px}.fila{gap:10px}#menu h1{margin-top:38px}#hud .linha{font-size:24px;gap:9px}#vidas{font-size:21px;letter-spacing:1px}#tempo{font-size:18px}#fala{min-height:170px}#pularCena{top:14px;right:14px}}
+@media(max-height:480px){h1{font-size:34px}h1+p{display:none}#rodape{gap:9px}#quem{padding:0 12px;font-size:15px}#quem b{font-size:18px}.fila{flex-wrap:nowrap}.carta{width:96px;font-size:16px;padding-bottom:2px}.carta i{height:7px;margin:0}.fase{width:150px;font-size:13px;padding:2px}.fase small{font-size:12px}.principal{font-size:20px;padding:3px 30px 6px}#fala{min-height:96px;padding:8px 16px;font-size:18px;margin-bottom:4px}#nota{font-size:50px}.painel{gap:7px;padding:10px 20px;font-size:16px}.painel h2{font-size:24px}#toque button{width:76px;height:76px}#bPula{bottom:98px}#bDesl{right:84px;bottom:18px}}
+b,h1,h2{font-weight:400}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="menu" class="tela"><div style="text-align:center"><h1 class="contorno">Corre, Tropa!</h1><p class="contorno" id="sub"></p></div>
+ <div id="rodape"><div id="quem" class="cx" aria-live="polite"><b></b><span></span></div>
+ <div id="cartas" class="fila" role="radiogroup" aria-label="Personagem"></div>
+ <div id="fases" class="fila" role="radiogroup" aria-label="Fase"></div>
+ <button id="jogar" class="principal">Jogar</button></div></div>
+<div id="hud" class="tela" hidden><div class="linha contorno"><div><span id="pn"></span></div><div id="pista"><i></i><u></u><b></b></div><div><div id="vidas"></div><div id="tempo"></div></div></div></div>
+<div id="turbo" hidden><i></i></div><div id="aviso" class="contorno" aria-live="polite"></div><div id="balao" hidden></div>
+<div id="toque"><button id="bPula">Pula</button><button id="bDesl">Desliza</button><button id="bPausa" aria-label="Pausar">II</button></div><div id="alav" hidden><i></i></div>
+<div id="dialogo" class="tela" hidden><button id="pularCena" class="segundo">Pular cena</button><div id="fala" class="cx"><b></b><p></p><small></small></div></div>
+<div id="pausa" class="tela" hidden><div class="painel cx"><h2>Pausado</h2><button id="voltar" class="principal">Continuar</button><button id="sair" class="segundo">Sair da fase</button></div></div>
+<div id="fim" class="tela" hidden><div class="painel cx"><h2 id="fimT"></h2><div id="nota" class="contorno"></div><p id="fimTxt" style="margin:0"></p><dl id="dados"></dl><button id="seguir" class="principal"></button><button id="trocar" class="segundo">Voltar ao menu</button></div></div>
+<button id="som" class="segundo"></button>
+<script type="module">/*JOGO*/</script>
+</body></html>

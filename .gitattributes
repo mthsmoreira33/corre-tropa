@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.html linguist-language=HTML
+jogo.html linguist-generated=true

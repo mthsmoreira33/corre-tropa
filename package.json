@@ -1,0 +1,21 @@
+{
+  "name": "corre-tropa",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Corre, Tropa! Corrida 3D com visual 16 bits, em um único HTML",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node --watch-path=fonte build.mjs",
+    "testar": "node testes/robo.mjs",
+    "formatar": "prettier --write fonte/*.js"
+  },
+  "devDependencies": {
+    "@fontsource/jersey-10": "^5.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.50.0",
+    "prettier": "^3.0.0",
+    "three": "0.188.0"
+  },
+  "prettier": { "printWidth": 120, "singleQuote": true }
+}
